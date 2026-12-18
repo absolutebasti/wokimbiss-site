@@ -138,7 +138,7 @@
 
   function anwenden() {
     var q = norm(feld.value);
-    var nurNummer = /^e?\d{1,2}[ab]?$/.test(q) && document.querySelector('.dish[data-nr="' + q + '"]');
+    var nurNummer = /^e?\d{1,2}(?:[a-d]|e(?:-gelb|-rot)?)?$/.test(q) && document.querySelector('.dish[data-nr="' + q + '"]');
     var woerter = q.split(/\s+/).filter(Boolean);
     var aktivGesamt = q || filter.veg || filter.mild;
     var treffer = 0;
