@@ -34,7 +34,9 @@
   }
   function istFeiertag(d) { return feiertage(d.getUTCFullYear()).indexOf(iso(d)) !== -1; }
   function zeitenAm(d) {
-    if (istFeiertag(d) || cfg.zu.indexOf(iso(d)) !== -1) return null;
+    var datum = iso(d);
+    if (istFeiertag(d) || cfg.zu.indexOf(datum) !== -1 ||
+        (cfg.urlaub && datum >= cfg.urlaub.von && datum <= cfg.urlaub.bis)) return null;
     for (var i = 0; i < cfg.zeiten.length; i++) if (cfg.zeiten[i].tag === d.getUTCDay()) return cfg.zeiten[i];
     return null;
   }
@@ -56,6 +58,50 @@
   if (s) document.querySelectorAll("[data-status]").forEach(function (el) { el.textContent = s.text; el.setAttribute("data-open", String(s.offen)); });
   var wochentag = jetztBerlin().datum.getUTCDay();
   document.querySelectorAll('[data-tag="' + wochentag + '"]').forEach(function (el) { el.classList.add("today"); });
+
+  var urlaubsDialog = document.querySelector("[data-urlaub]");
+  if (urlaubsDialog && cfg.urlaub && typeof urlaubsDialog.showModal === "function") {
+    var urlaubsSchluessel = "wok-urlaub-" + cfg.urlaub.von;
+    var bestaetigt = false;
+    try { bestaetigt = sessionStorage.getItem(urlaubsSchluessel) === "1"; } catch (_) {}
+    if (!bestaetigt) {
+      var urlaubsTimer;
+      function urlaubVorbei() {
+        return iso(jetztBerlin().datum) >= cfg.urlaub.wiederOffen;
+      }
+      function pruefeUrlaubsende() {
+        clearTimeout(urlaubsTimer);
+        if (!urlaubsDialog.open) return;
+        var jetzt = Date.now();
+        if (urlaubVorbei()) {
+          urlaubsDialog.close();
+          return;
+        }
+        // Berliner Mitternacht fällt auch bei Sommerzeit auf eine volle UTC-Stunde.
+        var stunde = 60 * 60 * 1000;
+        urlaubsTimer = setTimeout(pruefeUrlaubsende, stunde - jetzt % stunde);
+      }
+      urlaubsDialog.addEventListener("close", function () {
+        clearTimeout(urlaubsTimer);
+        document.removeEventListener("visibilitychange", pruefeUrlaubsende);
+        window.removeEventListener("pageshow", pruefeUrlaubsende);
+        window.removeEventListener("focus", pruefeUrlaubsende);
+        try { sessionStorage.setItem(urlaubsSchluessel, "1"); } catch (_) {}
+      });
+      var einstieg = document.querySelector(".page-loader");
+      var animationen = einstieg && einstieg.getAnimations ? einstieg.getAnimations() : [];
+      Promise.allSettled(animationen.map(function (animation) { return animation.finished; }))
+        .then(function () {
+          // Während des Intros kann der 4. Januar bereits begonnen haben.
+          if (urlaubVorbei()) return;
+          urlaubsDialog.showModal();
+          document.addEventListener("visibilitychange", pruefeUrlaubsende);
+          window.addEventListener("pageshow", pruefeUrlaubsende);
+          window.addEventListener("focus", pruefeUrlaubsende);
+          pruefeUrlaubsende();
+        });
+    }
+  }
 
   // ---------- Hintergrund-Video im Kopfbereich (nicht bei reduzierter Bewegung oder Datensparmodus) ----------
   var heroBild = document.querySelector("[data-video-gross]");

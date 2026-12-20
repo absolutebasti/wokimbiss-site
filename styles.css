@@ -75,6 +75,35 @@ p { margin: 0; }
 /* ---------- Dunkler Kopfbereich ---------- */
 .top { position: relative; background: var(--dark); color: var(--on-dark); isolation: isolate; }
 .notice { position: relative; z-index: 3; background: var(--accent); color: #fff; font-size: 15px; font-weight: 550; text-align: center; padding: 10px var(--pad); }
+.urlaub {
+  width: min(500px, calc(100% - 32px)); max-height: calc(100% - 32px);
+  padding: 0; border: 1px solid #e8d8c3;
+  border-radius: var(--r-lg); background: #fffaf3; color: var(--ink);
+  box-shadow: 0 24px 80px #12100e60;
+}
+.urlaub::backdrop { background: #12100eb3; }
+.urlaub-kopf {
+  display: grid; place-items: center; gap: 12px; padding: 26px 22px 32px; color: #fff4e0;
+  background:
+    radial-gradient(circle at 12% 30%, #f6c88999 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 29%, #f6c889bb 0 2px, transparent 3px),
+    radial-gradient(circle at 22% 66%, #f6c88977 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 63%, #f6c88999 0 1px, transparent 2px),
+    linear-gradient(145deg, #541a21, #8b2530 58%, #641c24);
+  border-bottom: 3px solid #e4b46e;
+}
+.urlaub-kopf svg { width: 44px; height: 44px; }
+.urlaub h2 { max-width: 13ch; font-family: Georgia, serif; font-size: clamp(34px, 8vw, 49px); text-align: center; }
+.urlaub-inhalt { padding: clamp(22px, 6vw, 34px); hyphens: manual; }
+.urlaub p { color: var(--ink-2); }
+.urlaub-zeiten { padding: 16px 18px; border-radius: 12px; background: #f5eadc; }
+.urlaub-zeiten p { color: var(--ink); }
+.urlaub-zeiten p + p { margin-top: 8px; }
+.urlaub-gruss { margin-top: 23px; }
+.urlaub-gruss h3 { margin-bottom: 8px; color: #75232c; font-family: Georgia, serif; font-size: 22px; }
+.urlaub-gruss p { font-size: 16px; }
+.urlaub form { display: flex; justify-content: center; margin-top: 22px; }
+.urlaub form .btn { min-height: 46px; }
 
 .head { position: relative; z-index: 3; }
 .head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
