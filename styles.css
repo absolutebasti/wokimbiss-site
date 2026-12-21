@@ -362,7 +362,9 @@ p { margin: 0; }
 .hits small { display: block; margin-top: 3px; color: var(--ink-2); font-size: 14px; line-height: 1.35; }
 .hits .spicy { font-size: 13px; }
 
-/* Kategorien mit Bild */
+/* Gleicher Ausschnitt wie bei den Hauptgerichten mit Reis auf der Speisekarte. */
+.meist a:is([href$="#nr-27"], [href$="#nr-31"]) img,
+.gericht-fotos a[href$="#nr-24"] img { transform: scale(1.2); }
 .gericht-fotos { display: grid; gap: 12px; margin-bottom: 28px; }
 @media (min-width: 700px) { .gericht-fotos { grid-template-columns: 1fr 1fr; gap: 16px; } }
 .gericht-fotos .tile-bild { background: var(--surface-2); }
@@ -594,6 +596,12 @@ p { margin: 0; }
 .dish-text { color: var(--ink-2); font-size: 15px; margin-top: 3px; line-height: 1.45; }
 .dish-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 .dish-meta:empty { display: none; }
+.infozeile { display: flex; justify-content: flex-end; margin: auto 14px 0; padding-top: 12px; }
+.halal {
+  display: inline-flex; align-items: center; gap: 7px; background: #edf6ed; color: #21603d;
+  border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 630; line-height: 21px; white-space: nowrap;
+}
+.halal b { font: bold 18px/21px Arial, sans-serif; }
 .spicy { color: var(--spicy); font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .spicy svg { width: 13px; height: 13px; }
 .veg { color: #15803d; font-weight: 600; }
